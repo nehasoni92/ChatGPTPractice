@@ -6,7 +6,6 @@ test("Search for a product and view details", async ({ page }) => {
     const productsPage = new ProductsPage(page);
     const productDetailsPage = new ProductDetailsPage(page);
     await productsPage.goTo();
-    await page.waitForLoadState('networkidle'); // Wait for the page to fully load
     await productDetailsPage.getProductDetails();
     await expect(page).toHaveTitle("Automation Exercise - Product Details");
     await expect(productDetailsPage.productName).toHaveText("Blue Top");
@@ -28,7 +27,7 @@ test("Verify product price is valid", async ({ page }) => {
     await productDetailsPage.getProductDetails();
     await expect(productDetailsPage.productPrice).toBeVisible();
       const priceText = await productDetailsPage.productPrice.innerText();
-      const price = Number(priceText.replace(/[^\d.]/g, ''));
+      const price = Number(priceText.replace(/[^\d]/g, ''));
         expect(Number.isFinite(price)).toBe(true);
   expect(price).toBeGreaterThan(0);
 })

@@ -14,7 +14,7 @@ export class ProductDetailsPage {
     constructor(page: Page) {
 
         this.page = page;
-        this.productName = page.locator(".google-anno-t").first();
+        this.productName = this.productPrice = page.locator('.product-information span > span').first();
         this.productPrice = page.locator("//span[starts-with(text(),'Rs.')]");;
         this.productCategory = page.locator('.product-information p')
     .filter({ hasText: /^Category:/ });
