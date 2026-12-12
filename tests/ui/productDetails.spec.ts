@@ -6,14 +6,15 @@ test("Search for a product and view details", async ({ page }) => {
     const productsPage = new ProductsPage(page);
     const productDetailsPage = new ProductDetailsPage(page);
     await productsPage.goTo();
+    await page.waitForLoadState('networkidle'); // Wait for the page to fully load
     await productDetailsPage.getProductDetails();
     await expect(page).toHaveTitle("Automation Exercise - Product Details");
-    await expect(productDetailsPage.productName).toBeVisible();
-    await expect(productDetailsPage.productPrice).toBeVisible();
-    await expect(productDetailsPage.productCategory).toBeVisible();
-    await expect(productDetailsPage.productAvailability).toBeVisible();
-    await expect(productDetailsPage.productCondition).toBeVisible();
-    await expect(productDetailsPage.productBrand).toBeVisible();
+    await expect(productDetailsPage.productName).toHaveText("Blue Top");
+    await expect(productDetailsPage.productPrice).toHaveText("Rs. 500");
+    await expect(productDetailsPage.productCategory).toHaveText("Category: Women > Tops");
+    await expect(productDetailsPage.productAvailability).toContainText('Availability: In Stock');
+    await expect(productDetailsPage.productCondition).toHaveText("Condition: New");
+    await expect(productDetailsPage.productBrand).toHaveText("Brand: Polo");
 
 
   

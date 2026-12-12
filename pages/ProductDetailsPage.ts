@@ -14,12 +14,13 @@ export class ProductDetailsPage {
     constructor(page: Page) {
 
         this.page = page;
-        this.productName = page.getByRole('heading', { name: 'Blue Top' });
-        this.productPrice = page.getByText('Rs. 500', { exact: true });
-        this.productCategory = page.getByText('Category: Women > Tops');
-        this.productAvailability = page.getByText('Availability: In Stock');
-        this.productCondition = page.getByText('Condition: New');
-        this.productBrand = page.getByText('Brand: Polo');
+        this.productName = page.locator(".google-anno-t").first();
+        this.productPrice = page.locator("//span[starts-with(text(),'Rs.')]");;
+        this.productCategory = page.locator('.product-information p')
+    .filter({ hasText: /^Category:/ });
+        this.productAvailability = page.locator('.product-information p').filter({ hasText: /^Availability:/ });
+        this.productCondition = page.locator('.product-information p').filter({ hasText: /^Condition:/ });
+        this.productBrand = page.locator('.product-information p').filter({ hasText: /^Brand:/ });
         this.viewProductButton = page.getByRole('link', { name: ' View Product' });
             }
 

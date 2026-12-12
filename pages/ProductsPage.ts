@@ -9,7 +9,7 @@ searchButton: Locator;
 constructor(page: Page) {
     this.page= page;
     this.searchBox = page.locator("#search_product");
-    this.searchButton =  this.searchButton = page.locator("#submit_search");
+    this.searchButton = page.locator("#submit_search");
 }
 
 async goTo() {
