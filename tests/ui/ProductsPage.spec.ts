@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test"
+import { test, expect } from "@playwright/test";
 import { ProductsPage } from "../../pages/ProductsPage";
 
 test("Search for a product", async ({ page }) => {

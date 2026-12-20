@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test"
+import { test, expect } from "@playwright/test";
 import { CartPage } from "../../pages/CartPage";
 import { ProductsPage } from "../../pages/ProductsPage";
 
@@ -20,32 +20,32 @@ test("Verify adding and removing multiple products", async ({ page }) => {
     expect(await cartPage.getProductName("Winter Top")).toBe("Winter Top");
 
 
-    const BlueToppriceText = await cartPage.getProductPrice("Blue Top");
-    const BlueTopquantityText = await cartPage.getProductQuantity("Blue Top");
-    const BlueToptotalText = await cartPage.getProductTotal("Blue Top");
+    const blueToppriceText = await cartPage.getProductPrice("Blue Top");
+    const blueTopquantityText = await cartPage.getProductQuantity("Blue Top");
+    const blueToptotalText = await cartPage.getProductTotal("Blue Top");
 
-    const BlueTopprice = Number(BlueToppriceText?.replace(/[^\d.]/g, ''));
-    const BlueTopquantity = Number(BlueTopquantityText);
-    const BlueToptotal = Number(BlueToptotalText?.replace(/[^\d.]/g, ''));
+    const blueTopprice = Number(blueToppriceText?.replace(/[^\d.]/g, ''));
+    const blueTopquantity = Number(blueTopquantityText);
+    const blueToptotal = Number(blueToptotalText?.replace(/[^\d.]/g, ''));
 
-    expect(BlueTopprice).toBeGreaterThan(0);
-    expect(BlueTopquantity).toBe(1);
-    expect(BlueToptotal).toBe(BlueTopprice * BlueTopquantity);
-
-
-    const WinterToppriceText = await cartPage.getProductPrice("Winter Top");
-    const WinterTopquantityText = await cartPage.getProductQuantity("Winter Top");
-    const WinterToptotalText = await cartPage.getProductTotal("Winter Top");
-
-    const WinterTopprice = Number(WinterToppriceText?.replace(/[^\d.]/g, ''));
-    const WinterTopquantity = Number(WinterTopquantityText);
-    const WinterToptotal = Number(WinterToptotalText?.replace(/[^\d.]/g, ''));
+    expect(blueTopprice).toBeGreaterThan(0);
+    expect(blueTopquantity).toBe(1);
+    expect(blueToptotal).toBe(blueTopprice * blueTopquantity);
 
 
+    const winterToppriceText = await cartPage.getProductPrice("Winter Top");
+    const winterTopquantityText = await cartPage.getProductQuantity("Winter Top");
+    const winterToptotalText = await cartPage.getProductTotal("Winter Top");
 
-    expect(WinterTopprice).toBeGreaterThan(0);
-    expect(WinterTopquantity).toBe(1);
-    expect(WinterToptotal).toBe(WinterTopprice * WinterTopquantity);
+    const winterTopprice = Number(winterToppriceText?.replace(/[^\d.]/g, ''));
+    const winterTopquantity = Number(winterTopquantityText);
+    const winterToptotal = Number(winterToptotalText?.replace(/[^\d.]/g, ''));
+
+
+
+    expect(winterTopprice).toBeGreaterThan(0);
+    expect(winterTopquantity).toBe(1);
+    expect(winterToptotal).toBe(winterTopprice * winterTopquantity);
 
 
     await cartPage.removeProduct("Winter Top");
@@ -60,4 +60,4 @@ test("Verify adding and removing multiple products", async ({ page }) => {
     ).toBeVisible();
 
     await expect(cartPage.cartRows).toHaveCount(1);
-})
+});

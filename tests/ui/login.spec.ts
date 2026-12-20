@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test"
+import { test, expect } from "@playwright/test";
 import { LoginPage } from "../../pages/LoginPage";
 
 test("login", async ({ page }) => {
@@ -13,7 +13,7 @@ test("login", async ({ page }) => {
         page.getByRole('link', { name: 'LogOut' })
     ).toBeVisible();
 
-})
+});
 
 
 

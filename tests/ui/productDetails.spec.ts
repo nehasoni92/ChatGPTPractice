@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test"
+import { test, expect } from "@playwright/test";
 import { ProductsPage } from "../../pages/ProductsPage";
 import { ProductDetailsPage } from "../../pages/ProductDetailsPage";
 
@@ -30,4 +30,4 @@ test("Verify product price is valid", async ({ page }) => {
   const price = Number(priceText.replace(/[^\d]/g, ''));
   expect(Number.isFinite(price)).toBe(true);
   expect(price).toBeGreaterThan(0);
-})
+});
