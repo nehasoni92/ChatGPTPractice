@@ -15,15 +15,16 @@ test("Add one product to cart", async ({ page }) => {
     await productsPage.viewCart();
     //TODO: fix below errors
     await expect(page).toHaveTitle("Automation Exercise - Checkout");
-    await expect(cartPage.productName).first().toHaveText("Winter Top");
-    await expect(cartPage.productName).nth(1).toHaveText("Blue Top");
-    await expect(cartPage.productPrice).toHaveText("500");
-    await expect(cartPage.productQuantity).toHaveText("600");
-    await expect(cartPage.productQuantity).toHaveText("1");
-    await expect(cartPage.productQuantity).toHaveText("2");
-    await expect(cartPage.productTotal).toHaveText("500");
-    await expect(cartPage.productTotal).toHaveText("600");
+   await expect(cartPage.productName.first()).toHaveText("Blue Top");
+await expect(cartPage.productName.nth(1)).toHaveText("Winter Top");
+    await expect(cartPage.productPrice.first()).toHaveText("Rs. 500");
+    await expect(cartPage.productTotal.nth(1)).toHaveText("Rs. 600");
+    await expect(cartPage.productQuantity.first()).toHaveText("1");
+    await expect(cartPage.productQuantity.nth(1)).toHaveText("1");
+     
     await cartPage.removeProduct("Winter Top");
-     await expect(cartPage.productName).first().toHaveText("Winter Top").toHaveCount(0);
+     await expect(
+    cartPage.productName.filter({ hasText: "Winter Top" })
+).toHaveCount(0);
 
 })
