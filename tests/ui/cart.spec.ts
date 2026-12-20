@@ -18,7 +18,7 @@ test("Verify adding and removing multiple products", async ({ page }) => {
 
 
 expect(await cartPage.getProductName("Winter Top")).toBe("Winter Top");
-await cartPage.removeProduct("Winter Top");
+
  /*expect(await cartPage.getProductPrice("Blue Top")).toBe("Rs. 500");
      expect(await cartPage.getProductPrice("Winter Top")).toBe("Rs. 600");
     expect(await cartPage.getProductTotal("Blue Top")).toBe("Rs. 500");   
@@ -58,16 +58,16 @@ expect(Bquantity).toBeGreaterThan(0);
 expect(Btotal).toBe(Bprice * Bquantity);
 
 
-
+await cartPage.removeProduct("Winter Top");
 
 
     await expect(
     cartPage.getProductRow("Winter Top")
-).toHaveCount(1);
+).toHaveCount(0);
 
 await expect(
     cartPage.getProductRow("Blue Top")
 ).toBeVisible();
 
-await expect(cartPage.cartRows).toHaveCount(2);
+await expect(cartPage.cartRows).toHaveCount(1);
 })
