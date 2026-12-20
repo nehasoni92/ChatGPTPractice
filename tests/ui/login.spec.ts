@@ -1,17 +1,17 @@
-import {test, expect} from "@playwright/test"
+import { test, expect } from "@playwright/test"
 import { LoginPage } from "../../pages/LoginPage";
 
-test("login", async({page}) => {
+test("login", async ({ page }) => {
 
-    
 
-    const loginPage = new LoginPage(page);  
-    
+
+    const loginPage = new LoginPage(page);
+
     await loginPage.goTo();
     await loginPage.validLogIn();
-        await expect(
-    page.getByRole('link', { name: 'LogOut' })
-).toBeVisible();
+    await expect(
+        page.getByRole('link', { name: 'LogOut' })
+    ).toBeVisible();
 
 })
 

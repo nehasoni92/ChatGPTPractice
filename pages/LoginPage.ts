@@ -1,11 +1,11 @@
-import {Page, Locator} from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 import { env } from '../config/env';
 export class LoginPage {
     page: Page;
     email: Locator;
     password: Locator;
     loginButton: Locator;
-    
+
 
     constructor(page: Page) {
         this.page = page;
@@ -14,20 +14,17 @@ export class LoginPage {
         this.loginButton = page.getByRole('button', { name: 'Login' });
     }
 
-    async goTo()
-    {
+    async goTo() {
         await this.page.goto(env.BASE_URL);
     }
 
-    async validLogIn()
-    {
+    async validLogIn() {
         if (!env.LOGIN_EMAIL || !env.LOGIN_PASSWORD) {
-        throw new Error("Login email or password is missing in .env file");
-    }
+            throw new Error("Login email or password is missing in .env file");
+        }
         await this.email.fill(env.LOGIN_EMAIL);
-        
+
         await this.password.fill(env.LOGIN_PASSWORD);
         await this.loginButton.click();
     }
 }
-    
