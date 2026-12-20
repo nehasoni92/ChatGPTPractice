@@ -31,27 +31,34 @@ export class CartPage {
 
     async removeProduct(productName: string) {
         
-        const productRow = this.page.locator('#cart_info_table tbody tr')
-    .filter({ hasText: productName });
-    const removeButton = productRow.locator('.cart_quantity_delete');
+        
+    const removeButton = this.getProductRow(productName).locator('.cart_quantity_delete');
     await removeButton.click();
     }
 
-    async getProductName() {
-        return this.productName.first().textContent();
+    getProductRow(productName: string): Locator {
+    return this.cartRows.filter({
+        has: this.page.getByRole('link', {
+            name: productName,
+            exact: true
+        })
+    });
+}
+    async getProductName(productName: string) {
+        return this.getProductRow(productName).locator('.cart_description h4').textContent();
     }
 
-    async getProductPrice() {
-        return this.productPrice.first().textContent();
+    async getProductPrice(productName: string) {
+        return this.getProductRow(productName).locator('.cart_price p').textContent();
     }
 
-    async getProductQuantity()
+    async getProductQuantity(productName: string)
     {
-        return this.productQuantity.first().textContent();
+        return this.getProductRow(productName).locator('.cart_quantity').textContent();
     }
-    async getProductTotal()
+    async getProductTotal(productName: string)
     {
-        return this.productTotal.first().textContent();
+        return this.getProductRow(productName).locator('.cart_total_price').textContent();
     }
 
 }

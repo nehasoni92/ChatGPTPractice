@@ -13,7 +13,7 @@ constructor(page: Page) {
     this.searchBox = page.locator("#search_product");
     this.searchButton = page.locator("#submit_search");
     this.viewCartLink = page.locator('.modal-body u')
-    .filter({ hasText: 'View Cart' });;
+    .filter({ hasText: 'View Cart' });
     this.continueShoppingLink = page.getByRole('button', { name: 'Continue Shopping' });
 }
 
